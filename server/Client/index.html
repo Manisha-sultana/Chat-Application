@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Secure Chat - Modern Private Rooms</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <h2>Connecting to Secure Chat...</h2>
+      <p>Initializing encrypted connection</p>
+    </div>
+  </div>
+
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <div class="container">
+    <!-- Main Chat Area -->
+    <div class="main-chat">
+      <div class="setup" id="setup">
+        <h1><i class="fas fa-lock"></i> Private Chat</h1>
+        <input id="username" placeholder="Enter your name..." maxlength="20">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button onclick="createRoom()">
+            <i class="fas fa-plus"></i> Create
+          </button>
+          <button onclick="joinRoom()">
+            <i class="fas fa-sign-in-alt"></i> Join
+          </button>
+        </div>
+
+        <div id="roomInput" style="display: none;">
+          <input id="roomCode" placeholder="Enter Room Code">
+          <div class="room-input-actions">
+            <button onclick="joinRoomNow()">
+              <i class="fas fa-sign-in-alt"></i> Join Now
+            </button>
+            <button class="cancel-btn" onclick="cancelJoin()">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+          </div>
+        </div>
+
+        <div id="roomInfo" style="display: none;">
+          <div class="chat-header">
+            <h3 id="roomTitle">Room</h3>
+            <button class="copy-btn" onclick="copyRoomCode()">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+          <div id="roomNotice" class="room-notice">
+            <p id="noticeText">Create a room to get a code, then share it with friends.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-box" id="chat"></div>
+
+      <div class="input-area">
+        <input id="message" placeholder="Type a message... (Enter to send)" maxlength="500">
+        <button class="send-btn" onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="online-count" id="onlineCount">0 online</div>
+      <h3>Users (<span id="userCount">0</span>)</h3>
+      <ul id="users"></ul>
+      <button onclick="leaveRoom()" id="leaveBtn" style="display: none; margin-top: 20px;">
+        <i class="fas fa-sign-out-alt"></i> Leave Room
+      </button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
