@@ -1,0 +1,16 @@
+[build]
+  command = "npm run build"
+  directory = "build"
+
+[dev]
+  command = "npm run dev"
+  targetPort = 3000
+
+[functions]
+  directory = "functions"
+
+[redirects]
+  [[redirects]]
+    from = "/*"
+    to = "index.html"
+    status = 200
